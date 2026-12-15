@@ -1,16 +1,46 @@
-html,body{margin:0;background:transparent;font:13px "Segoe UI",sans-serif;color:#eee;user-select:none}
-#panel{margin:8px;padding:10px 12px;background:rgba(15,15,20,.84);border-radius:8px;border:1px solid #444}
-#hdr{display:flex;justify-content:space-between;color:#9aa;font-size:11px}
-h2{font-size:15px;margin:6px 0 2px;color:#f3d27a}
-#quest{color:#8fc7ff;font-weight:600}
-#desc{margin:4px 0 8px;color:#ccc;line-height:1.35}
-#upcoming div{color:#999;font-size:12px;padding:1px 0}
-#undo{background:#3a2f12;border:1px solid #8a6d1f;border-radius:5px;padding:4px 6px;margin:6px 0;font-size:12px}
-#nolog{background:#4a1c1c;border-radius:5px;padding:6px;margin-bottom:6px}
-details{margin-top:8px} summary{cursor:pointer;color:#bbb}
-.item{display:flex;gap:6px;padding:2px 0;font-size:12px}.item.done{color:#6a6;text-decoration:line-through}
-.verify{color:#d9a441}
-button{background:#2b2b36;color:#eee;border:1px solid #555;border-radius:4px;padding:2px 8px;font-size:12px}
-#nav{display:none;gap:6px;margin-top:8px}.interactive #nav{display:flex}
-#hint{margin-top:8px;font-size:10px;color:#777}
-#sugg{background:#12303a;border:1px solid #1f6d8a;border-radius:5px;padding:4px 6px;margin:6px 0;font-size:12px}
+html,body{margin:0;background:transparent;font:13px "Segoe UI",sans-serif;color:#e8e6e3;user-select:none}
+#panel{margin:8px;padding:12px 14px;width:390px;box-sizing:border-box;background:linear-gradient(180deg,rgba(24,20,16,.92),rgba(12,11,10,.9));
+  border:1px solid #5a4a2e;border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.5)}
+#top{display:flex;align-items:center;gap:8px}
+.pill{background:#7a5a1e;color:#fff3d6;font-weight:700;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:10px}
+#zone{flex:1;font-weight:600;color:#f1e3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stepno{color:#a99a7c;font-size:12px}
+#prog{height:5px;background:#2a241c;border-radius:3px;margin:8px 0 10px;overflow:hidden}
+#progfill{height:100%;background:linear-gradient(90deg,#b07a24,#f0c25a);transition:width .3s}
+
+#card{background:rgba(255,255,255,.04);border-left:3px solid #f0c25a;border-radius:6px;padding:8px 10px}
+#quest{color:#8fc7ff;font-weight:600;font-size:12px;margin-bottom:3px}
+#obj{font-size:16px;font-weight:700;color:#ffd977;line-height:1.25}
+#desc{margin-top:5px;color:#cfc8bb;line-height:1.4}
+#verifyNote{margin-top:5px;color:#e0a640;font-size:11px}
+
+.chip{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:6px;padding:5px 8px;margin:0 0 8px;font-size:12px}
+.chip.warn{background:#3a2f12;border:1px solid #8a6d1f}.chip.info{background:#12303a;border:1px solid #1f6d8a}
+#nolog{background:#4a1c1c;border-radius:6px;padding:6px 8px;margin-bottom:8px}
+
+.sect{margin:12px 0 4px;color:#a99a7c;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.up{display:flex;gap:6px;align-items:baseline;padding:2px 0;font-size:12px;color:#9d968a}
+.upn{min-width:18px;text-align:right;color:#6d665b}
+.upzone{color:#c9b98f;white-space:nowrap}
+.upobj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.group{margin-top:12px}
+.ghead{display:flex;align-items:center;gap:6px;font-weight:600;color:#e9dcbc}
+.gtitle{flex:1}.gcount{color:#a99a7c;font-size:12px}
+.minibar{height:3px;background:#2a241c;border-radius:2px;margin:4px 0 4px;overflow:hidden}
+.minifill{height:100%;background:#6fbf73;transition:width .3s}
+.item{display:flex;align-items:center;gap:7px;padding:3px 4px;border-radius:4px;font-size:12px;color:#d6d0c4}
+.item input{display:none}
+.tick{width:14px;height:14px;flex:none;border:1px solid #7a6a4a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0d0d0d}
+.item.done .tick{background:#6fbf73;border-color:#6fbf73}
+.item.done .ilabel{color:#7f8a7f;text-decoration:line-through}
+.item.focus{background:rgba(240,194,90,.12);box-shadow:inset 2px 0 0 #f0c25a}
+.badge{margin-left:auto;font-size:10px;color:#e0a640;border:1px solid #6e5420;border-radius:8px;padding:0 5px}
+.interactive .item{cursor:pointer}.interactive .item:hover{background:rgba(255,255,255,.06)}
+
+button{background:#2b261e;color:#eee;border:1px solid #6a5a3a;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer}
+#nav{display:none;gap:6px;margin-top:10px}.interactive #nav{display:flex}
+#foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#6d665b}
+.interactive #panel{border-color:#c9a24a}
+[hidden]{display:none!important}
+html,body{overflow:hidden}

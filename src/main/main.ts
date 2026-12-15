@@ -33,7 +33,7 @@ function setInteractive(on: boolean): void {
 
 function createWindow(): void {
   win = new BrowserWindow({
-    width: 440, height: 820, x: 20, y: 120,
+    width: 420, height: 900, x: 20, y: 120,
     transparent: true, frame: false, alwaysOnTop: true, focusable: false,
     skipTaskbar: true, hasShadow: false, resizable: false,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true },
@@ -41,11 +41,19 @@ function createWindow(): void {
   win.setAlwaysOnTop(true, "screen-saver");
   win.setIgnoreMouseEvents(true, { forward: true });
   win.loadFile(path.join(__dirname, "..", "renderer", "index.html"));
-  win.webContents.on("did-finish-load", () => { pushStatus(); win.webContents.send("view", controller.getView()); });
+  // Surface renderer problems in the terminal instead of failing silently.
+  win.webContents.on("console-message", (e) => { const d = e as unknown as { level?: string; message?: string }; if (d.level === "error" || d.level === "warning") console.error("[renderer]", d.message); });
+  win.webContents.on("preload-error", (_e, p, err) => console.error("[preload]", p, err));
+  win.webContents.on("did-finish-load", () => {
+    pushStatus(); win.webContents.send("view", controller.getView());
+    // Dev check: OVERLAY_CAPTURE=<file.png> saves a screenshot of the panel and quits.
+    const out = process.env.OVERLAY_CAPTURE;
+    if (out) setTimeout(async () => { fs.writeFileSync(out, (await win.webContents.capturePage()).toPNG()); app.quit(); }, 1200);
+  });
 }
 
 // Only one overlay at a time: a second launch just quits (it would fight over hotkeys and stack windows).
-if (!app.requestSingleInstanceLock()) app.quit();
+if (!process.env.OVERLAY_CAPTURE && !app.requestSingleInstanceLock()) app.quit();
 
 app.whenReady().then(() => {
   const store = new JsonStore<SavedState>(path.join(app.getPath("userData"), "progress.json"), { index: 0, checked: {} }, isSavedState);

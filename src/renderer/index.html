@@ -1,18 +1,32 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><link rel="stylesheet" href="overlay.css"></head>
+<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'"><link rel="stylesheet" href="overlay.css"></head>
 <body>
 <div id="panel">
   <div id="nolog" hidden>Client.txt not found. <button id="pick">Pick Client.txt</button></div>
-  <div id="hdr"><span id="prog"></span><span id="mode"></span></div>
-  <div id="undo" hidden><span id="undoText"></span> <button id="undoBtn">Undo</button></div>
-  <div id="sugg" hidden><span id="suggText"></span> <button id="suggBtn">Accept</button></div>
-  <h2 id="obj"></h2>
-  <div id="quest"></div>
-  <p id="desc"></p>
+  <div id="top">
+    <span id="act" class="pill"></span>
+    <span id="zone"></span>
+    <span id="stepno"></span>
+  </div>
+  <div id="prog"><div id="progfill"></div></div>
+
+  <div id="undo" class="chip warn" hidden><span id="undoText"></span><button id="undoBtn">Undo</button></div>
+  <div id="sugg" class="chip info" hidden><span id="suggText"></span><button id="suggBtn">Accept</button></div>
+
+  <div id="card">
+    <div id="quest"></div>
+    <div id="obj"></div>
+    <div id="desc"></div>
+    <div id="verifyNote" hidden>&#9888; Unverified, check in game</div>
+  </div>
+
+  <div class="sect">Up next</div>
   <div id="upcoming"></div>
-  <details id="cl" open><summary>Checklist</summary><div id="items"></div></details>
-  <div id="nav"><button id="prev">&larr; Prev</button><button id="next">Next &rarr;</button></div>
-  <div id="hint">Ctrl+Alt: &larr;/&rarr; step, Z undo, H hide, C click mode</div>
+
+  <div id="checklist"></div>
+
+  <div id="nav"><button id="prev">&#9664; Prev</button><button id="next">Next &#9654;</button></div>
+  <div id="foot"><span id="mode"></span><span>Ctrl+Alt &#8592;/&#8594; step &middot; Z undo &middot; H hide &middot; C click</span></div>
 </div>
 <script src="overlay.js"></script>
 </body></html>
