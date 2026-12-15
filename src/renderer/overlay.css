@@ -36,11 +36,14 @@ html,body{margin:0;background:transparent;font:13px "Segoe UI",sans-serif;color:
 .item.done .ilabel{color:#7f8a7f;text-decoration:line-through}
 .item.focus{background:rgba(240,194,90,.12);box-shadow:inset 2px 0 0 #f0c25a}
 .badge{margin-left:auto;font-size:10px;color:#e0a640;border:1px solid #6e5420;border-radius:8px;padding:0 5px}
-.interactive .item{cursor:pointer}.interactive .item:hover{background:rgba(255,255,255,.06)}
+.item{cursor:pointer}.item:hover{background:rgba(255,255,255,.06)}
 
 button{background:#2b261e;color:#eee;border:1px solid #6a5a3a;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer}
-#nav{display:none;gap:6px;margin-top:10px}.interactive #nav{display:flex}
+#nav{display:flex;gap:6px;margin-top:10px}
 #foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#6d665b}
-.interactive #panel{border-color:#c9a24a}
 [hidden]{display:none!important}
 html,body{overflow:hidden}
+#panel{cursor:grab}.dragging #panel{cursor:grabbing;border-color:#c9a24a}
+button.icon{padding:0 7px;font-size:14px;line-height:18px;margin-left:2px}
+.min #full,.min #desc,.min #quest,.min #verifyNote{display:none}
+.min #card{padding:5px 8px}.min #obj{font-size:13px}.min #prog{margin:6px 0}

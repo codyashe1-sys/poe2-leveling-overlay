@@ -6,7 +6,8 @@ type OView = {
   lastAutoMove?: { from: number; to: number }; suggestion?: { stepId: string; label: string };
 };
 type OApi = {
-  onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; interactive: boolean }) => void): void;
+  onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; minimized: boolean }) => void): void; setMinimized(on: boolean): void;
+  dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
   toggleItem(id: string): void; acceptSuggestion(): void; undo(): void; next(): void; prev(): void; pickLog(): void;
 };
 
@@ -67,11 +68,44 @@ type OApi = {
     if (v.suggestion) $("suggText").textContent = `Quest log: ${v.suggestion.label}`;
   });
 
-  api.onStatus(s => {
-    $("nolog").hidden = s.logFound;
-    document.body.classList.toggle("interactive", s.interactive);
-    $("mode").textContent = s.interactive ? "\u{1F5B1} click mode" : "click-through";
+  api.onStatus(s => { $("nolog").hidden = s.logFound; applyMin(s.minimized); });
+
+  // Minimize: collapse to the top bar + current objective. Saved in settings.json by the main process.
+  function applyMin(on: boolean) {
+    document.body.classList.toggle("min", on);
+    $("minBtn").textContent = on ? "\u25A2" : "\u2013";
+    $("minBtn").title = on ? "Expand" : "Minimize";
+  }
+  $("minBtn").addEventListener("click", () => { const on = !document.body.classList.contains("min"); applyMin(on); api.setMinimized(on); });
+
+  // Keep the window exactly the size of the panel.
+  const panel = $("panel");
+  new ResizeObserver(() => api.panelSize(panel.getBoundingClientRect().height + 16)).observe(panel);
+
+  // Hold and drag anywhere on the panel to move it (buttons excluded). A drag never counts as a click.
+  let drag: { x: number; y: number; moved: boolean; id: number } | null = null;
+  panel.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
+    drag = { x: e.screenX, y: e.screenY, moved: false, id: e.pointerId };
   });
+  panel.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.screenX - drag.x, dy = e.screenY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!drag.moved) panel.setPointerCapture(drag.id); // capture only once it is a real drag, so plain clicks still hit checkboxes
+    drag.moved = true; drag.x = e.screenX; drag.y = e.screenY;
+    document.body.classList.add("dragging");
+    api.dragMove(dx, dy);
+  });
+  const endDrag = () => {
+    if (drag?.moved) {
+      api.dragEnd();
+      window.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+    }
+    drag = null; document.body.classList.remove("dragging");
+  };
+  panel.addEventListener("pointerup", endDrag);
+  panel.addEventListener("pointercancel", endDrag);
 
   $("undoBtn").addEventListener("click", () => api.undo());
   $("suggBtn").addEventListener("click", () => api.acceptSuggestion());

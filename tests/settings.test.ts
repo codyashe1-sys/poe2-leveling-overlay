@@ -29,3 +29,28 @@ test("default candidates include the standalone poe2_production install", () => 
   const src = fs.readFileSync("src/main/settings.ts", "utf8");
   expect(src).toContain("Path of Exile 2 - poe2_production");
 });
+
+import { saveWindowPos, loadWindowPos, loadSavedLogPath } from "../src/main/settings";
+test("window position round-trips", () => {
+  saveWindowPos(dir, { x: 1500, y: 40 });
+  expect(loadWindowPos(dir)).toEqual({ x: 1500, y: 40 });
+});
+test("saving position keeps the saved log path, and vice versa", () => {
+  saveLogPath(dir, "C:\\x\\Client.txt");
+  saveWindowPos(dir, { x: 1, y: 2 });
+  expect(loadSavedLogPath(dir)).toBe("C:\\x\\Client.txt");
+  saveLogPath(dir, "C:\\y\\Client.txt");
+  expect(loadWindowPos(dir)).toEqual({ x: 1, y: 2 });
+});
+test("invalid or missing position returns null", () => {
+  expect(loadWindowPos(dir)).toBeNull();
+  fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify({ windowPos: { x: "a", y: 3 } }));
+  expect(loadWindowPos(dir)).toBeNull();
+});
+
+import { saveMinimized, loadMinimized } from "../src/main/settings";
+test("minimized state round-trips and defaults to false", () => {
+  expect(loadMinimized(dir)).toBe(false);
+  saveMinimized(dir, true); expect(loadMinimized(dir)).toBe(true);
+  saveWindowPos(dir, { x: 5, y: 6 }); expect(loadMinimized(dir)).toBe(true);
+});

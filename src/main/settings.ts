@@ -19,13 +19,29 @@ export function defaultCandidates(): string[] {
   return out;
 }
 
-export function loadSavedLogPath(dir: string): string | null {
-  try { const p = JSON.parse(fs.readFileSync(path.join(dir, "settings.json"), "utf8")).logPath; return typeof p === "string" ? p : null; } catch { return null; }
+function readSettings(dir: string): Record<string, unknown> {
+  try {
+    const v = JSON.parse(fs.readFileSync(path.join(dir, "settings.json"), "utf8"));
+    return typeof v === "object" && v !== null && !Array.isArray(v) ? v : {};
+  } catch { return {}; }
 }
-export function saveLogPath(dir: string, logPath: string): void {
+/** Read-merge-write so saving one setting never wipes the others. */
+function updateSettings(dir: string, patch: Record<string, unknown>): void {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify({ logPath }, null, 2));
+  fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify({ ...readSettings(dir), ...patch }, null, 2));
 }
+
+export function loadSavedLogPath(dir: string): string | null {
+  const p = readSettings(dir).logPath; return typeof p === "string" ? p : null;
+}
+export function saveLogPath(dir: string, logPath: string): void { updateSettings(dir, { logPath }); }
+
+export type WindowPos = { x: number; y: number };
+export function loadWindowPos(dir: string): WindowPos | null {
+  const p = readSettings(dir).windowPos as Partial<WindowPos> | undefined;
+  return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: Math.round(p.x!), y: Math.round(p.y!) } : null;
+}
+export function saveWindowPos(dir: string, pos: WindowPos): void { updateSettings(dir, { windowPos: pos }); }
 /** A saved (user-picked) path wins if it exists; otherwise the most recently written candidate log. */
 export function findClientLog(dir: string, candidates: string[] = defaultCandidates()): string | null {
   const saved = loadSavedLogPath(dir);
@@ -47,3 +63,6 @@ export function loadOcrRegion(dir: string): Region {
     return ok ? r : OCR_DEFAULT;
   } catch { return OCR_DEFAULT; }
 }
+
+export function loadMinimized(dir: string): boolean { return readSettings(dir).minimized === true; }
+export function saveMinimized(dir: string, on: boolean): void { updateSettings(dir, { minimized: on }); }
