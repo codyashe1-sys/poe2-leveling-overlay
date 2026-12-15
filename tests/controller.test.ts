@@ -69,9 +69,10 @@ test("garbage OCR text never changes the index", () => {
   c.applyQuestText("qwertyuiop asdfgh"); c.applyQuestText("");
   expect(c.getView().index).toBe(0); expect(c.getView().suggestion).toBeUndefined();
 });
-test("high-confidence OCR match ahead of current step auto-applies with undo info", () => {
+test("OCR never moves the step on its own, even on an exact match; it only suggests", () => {
   const c = mkq(); c.applyQuestText("Gamma Quest");
-  expect(c.getView().index).toBe(2); expect(c.getView().lastAutoMove).toEqual({ from: 0, to: 2 });
+  expect(c.getView().index).toBe(0); expect(c.getView().lastAutoMove).toBeUndefined();
+  expect(c.getView().suggestion?.stepId).toBe("3");
 });
 test("medium-confidence OCR match becomes a suggestion that can be accepted", () => {
   const c = mkq(); c.applyQuestText("Gam-a Qu_st");

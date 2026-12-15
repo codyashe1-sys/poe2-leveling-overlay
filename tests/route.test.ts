@@ -25,3 +25,10 @@ test("step 1 tells the player to skip the Riverbank and go straight to the Mille
   expect(s.objective).toMatch(/skip the whole zone/i);
   expect(s.description).toMatch(/level 2/i);
 });
+test("step 2 says take the level 1 skill gem and run straight to Clearfell", () => {
+  const s = loadRoute(act1).steps[1];
+  expect(s.zone).toBe("Clearfell Encampment");
+  expect(s.objective).toMatch(/skill gem/i);
+  expect(s.objective).toMatch(/Clearfell/);
+  expect(s.description).toMatch(/don't talk to anyone/i);
+});

@@ -5,7 +5,7 @@ import { Controller } from "./controller";
 import { LogTailer } from "../core/logTailer";
 import { JsonStore, isSavedState, type SavedState } from "../core/store";
 import { loadRoute, loadChecklist } from "../core/route";
-import { findClientLog, saveLogPath, loadOcrRegion, loadWindowPos, saveWindowPos, loadMinimized, saveMinimized } from "./settings";
+import { findClientLog, saveLogPath, loadOcrRegion, loadWindowPos, saveWindowPos, loadMinimized, saveMinimized, loadOcrEnabled } from "./settings";
 import { captureQuestRegion, recognise, stopOcr } from "./ocr";
 
 let win: BrowserWindow;
@@ -85,7 +85,7 @@ app.whenReady().then(() => {
 
   let ocrBusy = false;
   setInterval(async () => {
-    if (ocrBusy || hidden) return;
+    if (ocrBusy || hidden || !loadOcrEnabled(app.getPath("userData"))) return;
     ocrBusy = true;
     try {
       const img = await captureQuestRegion(loadOcrRegion(app.getPath("userData")));

@@ -47,16 +47,13 @@ export class Controller {
     this.commit();
   }
 
-  /** OCR assist: >=0.9 auto-applies (forward only, undoable); 0.7-0.9 becomes a suggestion. */
+  /** OCR assist: only ever suggests (the quest log lists every active quest, so it cannot know which one you are on). Zone changes are the only automatic movement. */
   applyQuestText(text: string): void {
     const m = matchQuest(text, this.deps.route, this.engine.index);
     const idx = m ? this.deps.route.steps.findIndex(s => s.id === m.stepId) : -1;
     const had = this.suggestion;
     if (!m || idx <= this.engine.index) { this.suggestion = undefined; if (had) this.commit(); return; }
-    if (m.confidence >= 0.9) {
-      this.lastAutoMove = { from: this.engine.index, to: idx };
-      this.engine.setIndex(idx); this.suggestion = undefined; this.commit();
-    } else if (!had || had.index !== idx) { this.suggestion = { stepId: m.stepId, index: idx }; this.commit(); }
+    if (!had || had.index !== idx) { this.suggestion = { stepId: m.stepId, index: idx }; this.commit(); }
   }
   acceptSuggestion(): void {
     if (!this.suggestion) return;

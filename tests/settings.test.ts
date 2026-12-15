@@ -54,3 +54,10 @@ test("minimized state round-trips and defaults to false", () => {
   saveMinimized(dir, true); expect(loadMinimized(dir)).toBe(true);
   saveWindowPos(dir, { x: 5, y: 6 }); expect(loadMinimized(dir)).toBe(true);
 });
+
+import { loadOcrEnabled } from "../src/main/settings";
+test("quest reader is off unless settings.json says ocr: true", () => {
+  expect(loadOcrEnabled(dir)).toBe(false);
+  fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify({ ocr: true }));
+  expect(loadOcrEnabled(dir)).toBe(true);
+});

@@ -66,3 +66,6 @@ export function loadOcrRegion(dir: string): Region {
 
 export function loadMinimized(dir: string): boolean { return readSettings(dir).minimized === true; }
 export function saveMinimized(dir: string, on: boolean): void { updateSettings(dir, { minimized: on }); }
+
+/** The quest-log reader is opt-in: set "ocr": true in settings.json. */
+export function loadOcrEnabled(dir: string): boolean { return readSettings(dir).ocr === true; }

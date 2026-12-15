@@ -14,8 +14,8 @@
   {
    "id": "a1-02",
    "zone": "Clearfell Encampment",
-   "objective": "Talk to the town NPCs, pick up quests, then go out to Clearfell",
-   "description": "Check the vendor for a weapon upgrade and grab quests before leaving."
+   "objective": "Pick your level 1 skill gem, then run straight to Clearfell",
+   "description": "Choose your skill from the Uncut Skill Gem you got from the Miller. Don't talk to anyone else: leave town and head straight into Clearfell."
   },
   {
    "id": "a1-03",
