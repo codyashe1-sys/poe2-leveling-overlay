@@ -30,12 +30,18 @@
   {
    "id": "a1-04",
    "zone": "Mud Burrow",
-   "objective": "Optional: kill The Devourer",
+   "objective": "Optional: kill The Devourer, then teleport to town",
    "quest": "Treacherous Ground",
-   "description": "Optional side zone. Reward: Uncut Support Gem and 100 gold.",
+   "description": "Optional side zone. Reward: Uncut Support Gem and 100 gold. After the kill, open a portal and teleport to town.",
    "checklistIds": [
     "gem-devourer"
    ]
+  },
+  {
+   "id": "a1-04b",
+   "zone": "Clearfell",
+   "objective": "Go back to Clearfell and find the entrance to The Grelwood",
+   "description": "Take the town exit (or waypoint) back into Clearfell and push on to the zone exit into The Grelwood."
   },
   {
    "id": "a1-05",

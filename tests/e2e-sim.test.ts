@@ -28,3 +28,17 @@ test("noise lines between zone changes never move progress", () => {
   for (const l of ["", "[CRIT Client 1] Bone: x has no vertex influences", line("(null)"), line("Act 1"), line("Atlas")]) c.handleLine(l);
   expect(c.getView().index).toBe(0);
 });
+
+test("Devourer then town portal then back through Clearfell lands on the Grelwood step", () => {
+  const c = mk();
+  for (const zn of ["The Riverbank", "Clearfell Encampment", "Clearfell", "Mud Burrow"]) c.handleLine(line(zn));
+  expect(c.getView().current.zone).toBe("Mud Burrow");
+  expect(c.getView().current.objective).toMatch(/teleport to town/i);
+  c.handleLine(line("Clearfell Encampment"));            // portal to town: stay on the Devourer step
+  expect(c.getView().current.zone).toBe("Mud Burrow");
+  c.handleLine(line("Clearfell"));                       // back out to Clearfell: new step
+  expect(c.getView().current.objective).toMatch(/Grelwood/);
+  expect(c.getView().current.zone).toBe("Clearfell");
+  c.handleLine(line("The Grelwood"));
+  expect(c.getView().current.zone).toBe("The Grelwood");
+});
