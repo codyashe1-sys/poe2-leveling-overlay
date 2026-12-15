@@ -1,0 +1,60 @@
+import { test, expect } from "vitest";
+import { Controller } from "../src/main/controller";
+import type { SavedState } from "../src/core/store";
+import type { Route, ChecklistItem } from "../src/core/route";
+
+const z = (id: string, zone: string, extra = {}) => ({ id, zone, objective: id, ...extra });
+const route: Route = { act: 1, steps: [z("1", "A"), z("2", "B", { checklistIds: ["x"] }), z("3", "C"), z("4", "D"), z("5", "E")] };
+const checklist: ChecklistItem[] = [{ id: "x", act: 1, label: "X thing", kind: "buff" }];
+const line = (zone: string) => `2026/06/28 15:46:01 1 2 [INFO Client 5] [SCENE] Set Source [${zone}]`;
+
+function make(initial: SavedState = { index: 0, checked: {} }) {
+  const saved: SavedState[] = [];
+  const c = new Controller({ route, checklist, store: { load: () => initial, save: s => saved.push(structuredClone(s)) } });
+  const views: ReturnType<Controller["getView"]>[] = [];
+  c.onChange(v => views.push(v));
+  return { c, saved, views };
+}
+
+test("handleLine with a matching zone advances and emits a view with lastAutoMove", () => {
+  const { c, views } = make();
+  c.handleLine(line("B"));
+  expect(views).toHaveLength(1);
+  expect(views[0].current.id).toBe("2");
+  expect(views[0].lastAutoMove).toEqual({ from: 0, to: 1 });
+});
+test("non-zone and non-matching lines emit nothing", () => {
+  const { c, views } = make();
+  c.handleLine("[INFO Client 5] : hello"); c.handleLine(line("Nowhere"));
+  expect(views).toHaveLength(0);
+});
+test("toggleItem persists and appears in view", () => {
+  const { c, saved } = make();
+  c.toggleItem("x");
+  expect(c.getView().checklist[0].checked).toBe(true);
+  expect(saved.at(-1)!.checked).toEqual({ x: true });
+  c.toggleItem("x");
+  expect(c.getView().checklist[0].checked).toBe(false);
+});
+test("toggleItem ignores unknown ids", () => {
+  const { c, saved } = make(); c.toggleItem("nope"); expect(saved).toHaveLength(0);
+});
+test("undoAutoMove restores the index from before a skipping auto move", () => {
+  const { c } = make();
+  c.handleLine(line("C")); // 0 -> 2
+  expect(c.getView().current.id).toBe("3");
+  c.undoAutoMove();
+  expect(c.getView().current.id).toBe("1");
+  expect(c.getView().lastAutoMove).toBeUndefined();
+});
+test("manual next/prev persist index and clear lastAutoMove", () => {
+  const { c, saved } = make();
+  c.handleLine(line("B")); c.next();
+  expect(saved.at(-1)!.index).toBe(2);
+  expect(c.getView().lastAutoMove).toBeUndefined();
+});
+test("restores saved index and checks on construction", () => {
+  const { c } = make({ index: 3, checked: { x: true } });
+  expect(c.getView().current.id).toBe("4");
+  expect(c.getView().checklist[0].checked).toBe(true);
+});
