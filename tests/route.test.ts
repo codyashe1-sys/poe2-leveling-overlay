@@ -46,3 +46,9 @@ test("step 7 (Red Vale) says take Runed Girdles from 3 Obelisks of Rust, with th
   expect(s.objective).toMatch(/3 Obelisks of Rust/); expect(s.objective).toMatch(/Runed Girdles/);
   expect(s.description).toMatch(/Rust King.*3rd Obelisk|3rd Obelisk.*Rust King/);
 });
+test("girdles are only collected in the Red Vale; step 9 (Grim Tangle) no longer mentions them", () => {
+  const steps = loadRoute(act1).steps;
+  expect(steps[8].zone).toBe("The Grim Tangle");
+  expect(`${steps[8].objective} ${steps[8].description}`).not.toMatch(/girdle/i);
+  expect(steps[8].description).toMatch(/Optional: .*Rotten Druid/);
+});

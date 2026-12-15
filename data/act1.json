@@ -70,9 +70,9 @@
   {
    "id": "a1-08",
    "zone": "The Grim Tangle",
-   "objective": "Find the third Runed Girdle. Optional: kill the Rotten Druid",
+   "objective": "Push through The Grim Tangle to the Cemetery of the Eternals",
    "quest": "Secrets in the Dark",
-   "description": "Get the last girdle, then take the spikes to the Tree of Souls. Rotten Druid is an optional support gem.",
+   "description": "Optional: kill the Rotten Druid for an Uncut Support Gem.",
    "checklistIds": [
     "gem-druid"
    ],
