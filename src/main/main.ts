@@ -44,6 +44,9 @@ function createWindow(): void {
   win.webContents.on("did-finish-load", () => { pushStatus(); win.webContents.send("view", controller.getView()); });
 }
 
+// Only one overlay at a time: a second launch just quits (it would fight over hotkeys and stack windows).
+if (!app.requestSingleInstanceLock()) app.quit();
+
 app.whenReady().then(() => {
   const store = new JsonStore<SavedState>(path.join(app.getPath("userData"), "progress.json"), { index: 0, checked: {} }, isSavedState);
   controller = new Controller({ route: loadRoute(readJson("act1.json")), checklist: loadChecklist(readJson("checklist.json")), store });

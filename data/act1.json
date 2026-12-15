@@ -1,21 +1,179 @@
-{"act":1,"steps":[
- {"id":"a1-01","zone":"The Riverbank","objective":"Kill The Bloated Miller and reach Clearfell","quest":"Reaching Clearfell","description":"Fight through the Riverbank, defeat The Bloated Miller, then head into Clearfell. Reward: Uncut Skill Gem.","checklistIds":["gem-reaching"]},
- {"id":"a1-02","zone":"Clearfell Encampment","objective":"Talk to the town NPCs, pick up quests, then go out to Clearfell","description":"Check the vendor for a weapon upgrade and grab quests before leaving."},
- {"id":"a1-03","zone":"Clearfell","objective":"Clear toward the waypoint. Kill Beira of the Rotten Pack (optional boss)","quest":"Beira of the Rotten Pack","description":"Optional boss, gives a permanent +10% Cold Resistance. Worth it.","checklistIds":["beira"]},
- {"id":"a1-04","zone":"Mud Burrow","objective":"Optional: kill The Devourer","quest":"Treacherous Ground","description":"Optional side zone. Reward: Uncut Support Gem and 100 gold.","checklistIds":["gem-devourer"]},
- {"id":"a1-05","zone":"The Grelwood","objective":"Find the Witch Hut (Areagne) and the Brambleghast if you want the gems","quest":"Secrets in the Dark","description":"Start collecting Runed Girdles. Optional: Areagne in the Witch Hut gives a support gem.","checklistIds":["gem-areagne","gem-brambleghast"],"verify":true},
- {"id":"a1-06","zone":"The Red Vale","objective":"Take the Runed Girdle from the Obelisk of Rust and the Rust King","quest":"Secrets in the Dark","description":"Kill the Rust King and take the girdle. Then return to The Grelwood."},
- {"id":"a1-07","zone":"The Grelwood","objective":"Return to The Grelwood and continue to The Grim Tangle","description":"Use the waypoint to skip walking if you can."},
- {"id":"a1-08","zone":"The Grim Tangle","objective":"Find the third Runed Girdle. Optional: kill the Rotten Druid","quest":"Secrets in the Dark","description":"Get the last girdle, then take the spikes to the Tree of Souls. Rotten Druid is an optional support gem.","checklistIds":["gem-druid"],"verify":true},
- {"id":"a1-09","zone":"Cemetery of the Eternals","objective":"Reach the cemetery; head on to the Tomb of the Consort","quest":"Sorrow Among Stones","description":"Start the Sorrow Among Stones chain: get key pieces from Asinia and Draven."},
- {"id":"a1-10","zone":"Tomb of the Consort","objective":"Defeat Asinia (key piece)","quest":"Sorrow Among Stones","description":"Kill Asinia for a key piece."},
- {"id":"a1-11","zone":"Mausoleum of the Praetor","objective":"Defeat Draven (key piece)","quest":"Sorrow Among Stones","description":"Kill Draven for the second key piece."},
- {"id":"a1-12","zone":"Cemetery of the Eternals","objective":"Return to the cemetery and kill Lachlann of Endless Lament","quest":"Sorrow Among Stones","description":"Use both key pieces, defeat Lachlann. Reward: Uncut Support Gem.","checklistIds":["gem-sorrow"]},
- {"id":"a1-13","zone":"Hunting Grounds","objective":"Optional: speak to Delwyn and kill The Crowbell","quest":"The Hunt Begins","description":"The Crowbell is an optional boss that gives passive points.","checklistIds":["crowbell"],"verify":true},
- {"id":"a1-14","zone":"Freythorn","objective":"Do the Ominous Altars rituals and kill The King in the Mists","quest":"The King in the Mists","description":"Complete the rituals, then fight the King. Reward: +30 Spirit and an Uncut Spirit Gem. Do not skip this one.","checklistIds":["king-mists"]},
- {"id":"a1-15","zone":"Hunting Grounds","objective":"Return to Hunting Grounds and continue to the Ogham Farmlands","description":"Waypoint back if you wandered."},
- {"id":"a1-16","zone":"Ogham Farmlands","objective":"Find Una's Lute in a hut, kill the Rare Feral Mutt (Crop Circle)","quest":"The Lost Lute","description":"Return the lute to Una for passive points. Crop Circle gives a skill gem.","checklistIds":["una-lute","gem-cropcircle"],"verify":true},
- {"id":"a1-17","zone":"Ogham Village","objective":"Kill The Executioner and free the prisoner","quest":"The Trail of Corruption","description":"Free the prisoner, then speak to Leitis. Reward: Uncut Skill Gem (Lvl 5).","checklistIds":["gem-trail"]},
- {"id":"a1-18","zone":"The Manor Ramparts","objective":"Cut down the Hanged Man and push on to the Manor","quest":"Gallows","description":"Optional support gem.","checklistIds":["gem-gallows"],"verify":true},
- {"id":"a1-19","zone":"Ogham Manor","objective":"Optional: Candlemass. Required: depose Count Geonor","quest":"The Mad Wolf of Ogham","description":"Candlemass gives permanent +20 Maximum Life (read the Psalm of Madness first). Then kill Count Geonor. Return to Clearfell Encampment to continue to Act 2.","checklistIds":["candlemass","gem-madwolf"]}
-]}
+{
+ "act": 1,
+ "steps": [
+  {
+   "id": "a1-01",
+   "zone": "The Riverbank",
+   "objective": "Skip the whole zone. Run straight to The Bloated Miller",
+   "quest": "Reaching Clearfell",
+   "description": "Don't clear The Riverbank. Head directly to the Miller and kill him: that kill gets you to level 2. Then go on to Clearfell Encampment. Reward: Uncut Skill Gem.",
+   "checklistIds": [
+    "gem-reaching"
+   ]
+  },
+  {
+   "id": "a1-02",
+   "zone": "Clearfell Encampment",
+   "objective": "Talk to the town NPCs, pick up quests, then go out to Clearfell",
+   "description": "Check the vendor for a weapon upgrade and grab quests before leaving."
+  },
+  {
+   "id": "a1-03",
+   "zone": "Clearfell",
+   "objective": "Clear toward the waypoint. Kill Beira of the Rotten Pack (optional boss)",
+   "quest": "Beira of the Rotten Pack",
+   "description": "Optional boss, gives a permanent +10% Cold Resistance. Worth it.",
+   "checklistIds": [
+    "beira"
+   ]
+  },
+  {
+   "id": "a1-04",
+   "zone": "Mud Burrow",
+   "objective": "Optional: kill The Devourer",
+   "quest": "Treacherous Ground",
+   "description": "Optional side zone. Reward: Uncut Support Gem and 100 gold.",
+   "checklistIds": [
+    "gem-devourer"
+   ]
+  },
+  {
+   "id": "a1-05",
+   "zone": "The Grelwood",
+   "objective": "Find the Witch Hut (Areagne) and the Brambleghast if you want the gems",
+   "quest": "Secrets in the Dark",
+   "description": "Start collecting Runed Girdles. Optional: Areagne in the Witch Hut gives a support gem.",
+   "checklistIds": [
+    "gem-areagne",
+    "gem-brambleghast"
+   ],
+   "verify": true
+  },
+  {
+   "id": "a1-06",
+   "zone": "The Red Vale",
+   "objective": "Take the Runed Girdle from the Obelisk of Rust and the Rust King",
+   "quest": "Secrets in the Dark",
+   "description": "Kill the Rust King and take the girdle. Then return to The Grelwood."
+  },
+  {
+   "id": "a1-07",
+   "zone": "The Grelwood",
+   "objective": "Return to The Grelwood and continue to The Grim Tangle",
+   "description": "Use the waypoint to skip walking if you can."
+  },
+  {
+   "id": "a1-08",
+   "zone": "The Grim Tangle",
+   "objective": "Find the third Runed Girdle. Optional: kill the Rotten Druid",
+   "quest": "Secrets in the Dark",
+   "description": "Get the last girdle, then take the spikes to the Tree of Souls. Rotten Druid is an optional support gem.",
+   "checklistIds": [
+    "gem-druid"
+   ],
+   "verify": true
+  },
+  {
+   "id": "a1-09",
+   "zone": "Cemetery of the Eternals",
+   "objective": "Reach the cemetery; head on to the Tomb of the Consort",
+   "quest": "Sorrow Among Stones",
+   "description": "Start the Sorrow Among Stones chain: get key pieces from Asinia and Draven."
+  },
+  {
+   "id": "a1-10",
+   "zone": "Tomb of the Consort",
+   "objective": "Defeat Asinia (key piece)",
+   "quest": "Sorrow Among Stones",
+   "description": "Kill Asinia for a key piece."
+  },
+  {
+   "id": "a1-11",
+   "zone": "Mausoleum of the Praetor",
+   "objective": "Defeat Draven (key piece)",
+   "quest": "Sorrow Among Stones",
+   "description": "Kill Draven for the second key piece."
+  },
+  {
+   "id": "a1-12",
+   "zone": "Cemetery of the Eternals",
+   "objective": "Return to the cemetery and kill Lachlann of Endless Lament",
+   "quest": "Sorrow Among Stones",
+   "description": "Use both key pieces, defeat Lachlann. Reward: Uncut Support Gem.",
+   "checklistIds": [
+    "gem-sorrow"
+   ]
+  },
+  {
+   "id": "a1-13",
+   "zone": "Hunting Grounds",
+   "objective": "Optional: speak to Delwyn and kill The Crowbell",
+   "quest": "The Hunt Begins",
+   "description": "The Crowbell is an optional boss that gives passive points.",
+   "checklistIds": [
+    "crowbell"
+   ],
+   "verify": true
+  },
+  {
+   "id": "a1-14",
+   "zone": "Freythorn",
+   "objective": "Do the Ominous Altars rituals and kill The King in the Mists",
+   "quest": "The King in the Mists",
+   "description": "Complete the rituals, then fight the King. Reward: +30 Spirit and an Uncut Spirit Gem. Do not skip this one.",
+   "checklistIds": [
+    "king-mists"
+   ]
+  },
+  {
+   "id": "a1-15",
+   "zone": "Hunting Grounds",
+   "objective": "Return to Hunting Grounds and continue to the Ogham Farmlands",
+   "description": "Waypoint back if you wandered."
+  },
+  {
+   "id": "a1-16",
+   "zone": "Ogham Farmlands",
+   "objective": "Find Una's Lute in a hut, kill the Rare Feral Mutt (Crop Circle)",
+   "quest": "The Lost Lute",
+   "description": "Return the lute to Una for passive points. Crop Circle gives a skill gem.",
+   "checklistIds": [
+    "una-lute",
+    "gem-cropcircle"
+   ],
+   "verify": true
+  },
+  {
+   "id": "a1-17",
+   "zone": "Ogham Village",
+   "objective": "Kill The Executioner and free the prisoner",
+   "quest": "The Trail of Corruption",
+   "description": "Free the prisoner, then speak to Leitis. Reward: Uncut Skill Gem (Lvl 5).",
+   "checklistIds": [
+    "gem-trail"
+   ]
+  },
+  {
+   "id": "a1-18",
+   "zone": "The Manor Ramparts",
+   "objective": "Cut down the Hanged Man and push on to the Manor",
+   "quest": "Gallows",
+   "description": "Optional support gem.",
+   "checklistIds": [
+    "gem-gallows"
+   ],
+   "verify": true
+  },
+  {
+   "id": "a1-19",
+   "zone": "Ogham Manor",
+   "objective": "Optional: Candlemass. Required: depose Count Geonor",
+   "quest": "The Mad Wolf of Ogham",
+   "description": "Candlemass gives permanent +20 Maximum Life (read the Psalm of Madness first). Then kill Count Geonor. Return to Clearfell Encampment to continue to Act 2.",
+   "checklistIds": [
+    "candlemass",
+    "gem-madwolf"
+   ]
+  }
+ ]
+}

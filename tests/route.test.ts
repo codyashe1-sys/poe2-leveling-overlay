@@ -19,3 +19,9 @@ test("every checklistIds entry in act1.json exists in checklist.json", () => {
 });
 test("loadChecklist rejects duplicate ids", () =>
   expect(() => loadChecklist([{ id: "x", act: 1, label: "l", kind: "gem" }, { id: "x", act: 1, label: "l", kind: "gem" }])).toThrow(/duplicate/i));
+test("step 1 tells the player to skip the Riverbank and go straight to the Miller", () => {
+  const s = loadRoute(act1).steps[0];
+  expect(s.zone).toBe("The Riverbank");
+  expect(s.objective).toMatch(/skip the whole zone/i);
+  expect(s.description).toMatch(/level 2/i);
+});
