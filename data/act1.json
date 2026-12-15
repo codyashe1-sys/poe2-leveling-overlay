@@ -64,8 +64,7 @@
   {
    "id": "a1-07",
    "zone": "The Grelwood",
-   "objective": "Return to The Grelwood and continue to The Grim Tangle",
-   "description": "Use the waypoint to skip walking if you can."
+   "objective": "Return to The Grelwood using the waypoint, stab the 3 Runic Seals, then head to The Grim Tangle"
   },
   {
    "id": "a1-08",

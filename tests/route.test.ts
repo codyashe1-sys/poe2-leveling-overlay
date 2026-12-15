@@ -52,3 +52,10 @@ test("girdles are only collected in the Red Vale; step 9 (Grim Tangle) no longer
   expect(`${steps[8].objective} ${steps[8].description}`).not.toMatch(/girdle/i);
   expect(steps[8].description).toMatch(/Optional: .*Rotten Druid/);
 });
+test("step 8 (back to Grelwood) says waypoint, stab the 3 Runic Seals, then the Grim Tangle", () => {
+  const s = loadRoute(act1).steps[7];
+  expect(s.zone).toBe("The Grelwood");
+  expect(s.objective).toMatch(/waypoint/i);
+  expect(s.objective).toMatch(/3 Runic Seals/);
+  expect(s.objective).toMatch(/Grim Tangle$/);
+});
