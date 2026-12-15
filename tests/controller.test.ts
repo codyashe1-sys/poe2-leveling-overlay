@@ -58,3 +58,28 @@ test("restores saved index and checks on construction", () => {
   expect(c.getView().current.id).toBe("4");
   expect(c.getView().checklist[0].checked).toBe(true);
 });
+
+const qroute: Route = { act: 1, steps: [z("1", "A", { quest: "Alpha Quest" }), z("2", "B", { quest: "Beta Quest" }), z("3", "C", { quest: "Gamma Quest" })] };
+function mkq() {
+  const c = new Controller({ route: qroute, checklist: [], store: { load: () => ({ index: 0, checked: {} }), save: () => {} } });
+  return c;
+}
+test("garbage OCR text never changes the index", () => {
+  const c = mkq();
+  c.applyQuestText("qwertyuiop asdfgh"); c.applyQuestText("");
+  expect(c.getView().index).toBe(0); expect(c.getView().suggestion).toBeUndefined();
+});
+test("high-confidence OCR match ahead of current step auto-applies with undo info", () => {
+  const c = mkq(); c.applyQuestText("Gamma Quest");
+  expect(c.getView().index).toBe(2); expect(c.getView().lastAutoMove).toEqual({ from: 0, to: 2 });
+});
+test("medium-confidence OCR match becomes a suggestion that can be accepted", () => {
+  const c = mkq(); c.applyQuestText("Gam-a Qu_st");
+  expect(c.getView().index).toBe(0);
+  expect(c.getView().suggestion?.stepId).toBe("3");
+  c.acceptSuggestion(); expect(c.getView().index).toBe(2); expect(c.getView().suggestion).toBeUndefined();
+});
+test("OCR match behind the current step is ignored", () => {
+  const c = mkq(); c.next(); c.next(); c.applyQuestText("Alpha Quest");
+  expect(c.getView().index).toBe(2);
+});

@@ -13,3 +13,4 @@ details{margin-top:8px} summary{cursor:pointer;color:#bbb}
 button{background:#2b2b36;color:#eee;border:1px solid #555;border-radius:4px;padding:2px 8px;font-size:12px}
 #nav{display:none;gap:6px;margin-top:8px}.interactive #nav{display:flex}
 #hint{margin-top:8px;font-size:10px;color:#777}
+#sugg{background:#12303a;border:1px solid #1f6d8a;border-radius:5px;padding:4px 6px;margin:6px 0;font-size:12px}

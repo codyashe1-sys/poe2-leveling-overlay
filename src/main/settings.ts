@@ -21,3 +21,14 @@ export function findClientLog(dir: string): string | null {
   for (const p of [saved, ...DEFAULTS]) if (p && fs.existsSync(p)) return p;
   return null;
 }
+
+import type { Region } from "./ocr";
+const OCR_DEFAULT: Region = { x: 0.76, y: 0.12, w: 0.24, h: 0.5 };
+/** Optional "questRegion" {x,y,w,h} (fractions 0-1) in settings.json; invalid values fall back to default. */
+export function loadOcrRegion(dir: string): Region {
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(dir, "settings.json"), "utf8")).questRegion;
+    const ok = r && [r.x, r.y, r.w, r.h].every((n: unknown) => typeof n === "number" && n >= 0 && n <= 1) && r.x + r.w <= 1 && r.y + r.h <= 1 && r.w > 0 && r.h > 0;
+    return ok ? r : OCR_DEFAULT;
+  } catch { return OCR_DEFAULT; }
+}
