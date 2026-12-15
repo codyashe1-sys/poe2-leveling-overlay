@@ -111,9 +111,9 @@
   {
    "id": "a1-13",
    "zone": "Hunting Grounds",
-   "objective": "Optional: speak to Delwyn and kill The Crowbell",
+   "objective": "Use the waypoint to head back to Clearfell Encampment and claim rewards. Then return to the Hunting Grounds and find Ogham Farmlands (the way to Ogham Village)",
    "quest": "The Hunt Begins",
-   "description": "The Crowbell is an optional boss that gives passive points.",
+   "description": "Optional: kill The Crowbell for +2 passive points.\nOptional: go to Freythorn for the Spirit Gem and +30 Spirit (The King in the Mists).",
    "checklistIds": [
     "crowbell"
    ],

@@ -59,3 +59,12 @@ test("step 8 (back to Grelwood) says waypoint, stab the 3 Runic Seals, then the 
   expect(s.objective).toMatch(/3 Runic Seals/);
   expect(s.objective).toMatch(/Grim Tangle$/);
 });
+test("step 14 (Hunting Grounds): town for rewards, back, on to Ogham; Crowbell and Freythorn as optional lines", () => {
+  const s = loadRoute(act1).steps[13];
+  expect(s.zone).toBe("Hunting Grounds");
+  expect(s.objective).toMatch(/waypoint.*Clearfell Encampment.*claim rewards/i);
+  expect(s.objective).toMatch(/Hunting Grounds.*Ogham/);
+  const lines = s.description!.split("\n");
+  expect(lines[0]).toMatch(/^Optional: .*Crowbell/);
+  expect(lines[1]).toMatch(/^Optional: .*Freythorn.*Spirit Gem.*Spirit/);
+});
