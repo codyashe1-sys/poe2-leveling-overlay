@@ -1,0 +1,17 @@
+[
+ {"id":"beira","act":1,"kind":"buff","label":"Beira of the Rotten Pack (Clearfell): +10% Cold Resistance"},
+ {"id":"king-mists","act":1,"kind":"buff","label":"The King in the Mists (Freythorn): +30 Spirit (Gembloom Skull)"},
+ {"id":"candlemass","act":1,"kind":"buff","label":"Candlemass, the Living Rite (Ogham Manor): +20 Maximum Life"},
+ {"id":"crowbell","act":1,"kind":"buff","label":"The Crowbell (Hunting Grounds): +2 passive points","verify":true},
+ {"id":"una-lute","act":1,"kind":"buff","label":"Una's Lute (Ogham Farmlands): +2 passive points","verify":true},
+ {"id":"gem-reaching","act":1,"kind":"gem","label":"Reaching Clearfell: Uncut Skill Gem"},
+ {"id":"gem-devourer","act":1,"kind":"gem","label":"The Devourer (Mud Burrow): Uncut Support Gem"},
+ {"id":"gem-areagne","act":1,"kind":"gem","label":"Areagne (Grelwood): Uncut Support Gem"},
+ {"id":"gem-brambleghast","act":1,"kind":"gem","label":"Brambleghast (Grelwood): Uncut Skill Gem","verify":true},
+ {"id":"gem-druid","act":1,"kind":"gem","label":"Rotten Druid (Grim Tangle): Uncut Support Gem","verify":true},
+ {"id":"gem-sorrow","act":1,"kind":"gem","label":"Sorrow Among Stones: Uncut Support Gem"},
+ {"id":"gem-cropcircle","act":1,"kind":"gem","label":"Crop Circle (Ogham Farmlands): Uncut Skill Gem","verify":true},
+ {"id":"gem-trail","act":1,"kind":"gem","label":"The Trail of Corruption (Ogham Village): Uncut Skill Gem (Lvl 5)"},
+ {"id":"gem-gallows","act":1,"kind":"gem","label":"Gallows (Manor Ramparts): Uncut Support Gem","verify":true},
+ {"id":"gem-madwolf","act":1,"kind":"gem","label":"The Mad Wolf of Ogham: Uncut Support Gem"}
+]

@@ -1,0 +1,21 @@
+import { test, expect } from "vitest";
+import fs from "node:fs";
+import { loadRoute, loadChecklist } from "../src/core/route";
+
+const act1 = JSON.parse(fs.readFileSync("data/act1.json", "utf8"));
+const checklist = JSON.parse(fs.readFileSync("data/checklist.json", "utf8"));
+const good = { act: 1, steps: [{ id: "a", zone: "Clearfell", objective: "Go" }] };
+
+test("loadRoute accepts a valid route", () => expect(loadRoute(good).steps).toHaveLength(1));
+test("loadRoute rejects duplicate step ids", () =>
+  expect(() => loadRoute({ act: 1, steps: [good.steps[0], good.steps[0]] })).toThrow(/duplicate/i));
+test("loadRoute rejects step missing zone", () =>
+  expect(() => loadRoute({ act: 1, steps: [{ id: "a", objective: "x" }] })).toThrow(/zone/i));
+test("loadRoute rejects non-object input", () => expect(() => loadRoute(null)).toThrow());
+test("act1.json steps are non-empty and valid", () => expect(loadRoute(act1).steps.length).toBeGreaterThan(10));
+test("every checklistIds entry in act1.json exists in checklist.json", () => {
+  const ids = new Set(loadChecklist(checklist).map(c => c.id));
+  for (const s of loadRoute(act1).steps) for (const id of s.checklistIds ?? []) expect(ids.has(id), id).toBe(true);
+});
+test("loadChecklist rejects duplicate ids", () =>
+  expect(() => loadChecklist([{ id: "x", act: 1, label: "l", kind: "gem" }, { id: "x", act: 1, label: "l", kind: "gem" }])).toThrow(/duplicate/i));
