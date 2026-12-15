@@ -47,3 +47,4 @@ html,body{overflow:hidden}
 button.icon{padding:0 7px;font-size:14px;line-height:18px;margin-left:2px}
 .min #full,.min #desc,.min #quest,.min #verifyNote{display:none}
 .min #card{padding:5px 8px}.min #obj{font-size:13px}.min #prog{margin:6px 0}
+#desc{white-space:pre-line}

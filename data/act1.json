@@ -48,7 +48,7 @@
    "zone": "The Grelwood",
    "objective": "Find Una and the Hooded One in The Grelwood",
    "quest": "Secrets in the Dark",
-   "description": "Optional: find the Witch Hut and kill Areagne for an Uncut Support Gem.",
+   "description": "Then find The Red Vale.\nOptional: find the Witch Hut and kill Areagne for an Uncut Support Gem.",
    "checklistIds": [
     "gem-areagne",
     "gem-brambleghast"

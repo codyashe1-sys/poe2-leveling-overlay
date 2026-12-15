@@ -36,5 +36,7 @@ test("step 6 (Grelwood) leads with Una and the Hooded One, witch hut is optional
   const s = loadRoute(act1).steps[5];
   expect(s.zone).toBe("The Grelwood");
   expect(s.objective).toMatch(/Una/); expect(s.objective).toMatch(/Hooded One/);
-  expect(s.description).toMatch(/^Optional: .*Witch Hut/);
+  const lines = s.description!.split("\n");
+  expect(lines[0]).toMatch(/^Then find The Red Vale/);
+  expect(lines[1]).toMatch(/^Optional: .*Witch Hut/);
 });
