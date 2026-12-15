@@ -1,0 +1,17 @@
+{
+  "name": "poe2-leveling-overlay",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "dev": "npm run build && electron .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
