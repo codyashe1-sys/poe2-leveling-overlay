@@ -57,9 +57,9 @@
   {
    "id": "a1-06",
    "zone": "The Red Vale",
-   "objective": "Take the Runed Girdle from the Obelisk of Rust and the Rust King",
+   "objective": "Find the 3 Obelisks of Rust and take the Runed Girdles from them",
    "quest": "Secrets in the Dark",
-   "description": "Kill the Rust King and take the girdle. Then return to The Grelwood."
+   "description": "Note: the Rust King spawns at the 3rd Obelisk of Rust."
   },
   {
    "id": "a1-07",

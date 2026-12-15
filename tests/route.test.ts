@@ -40,3 +40,9 @@ test("step 6 (Grelwood) leads with Una and the Hooded One, witch hut is optional
   expect(lines[0]).toMatch(/^Then find The Red Vale/);
   expect(lines[1]).toMatch(/^Optional: .*Witch Hut/);
 });
+test("step 7 (Red Vale) says take Runed Girdles from 3 Obelisks of Rust, with the Rust King note", () => {
+  const s = loadRoute(act1).steps[6];
+  expect(s.zone).toBe("The Red Vale");
+  expect(s.objective).toMatch(/3 Obelisks of Rust/); expect(s.objective).toMatch(/Runed Girdles/);
+  expect(s.description).toMatch(/Rust King.*3rd Obelisk|3rd Obelisk.*Rust King/);
+});
