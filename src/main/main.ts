@@ -33,7 +33,7 @@ function setInteractive(on: boolean): void {
 
 function createWindow(): void {
   win = new BrowserWindow({
-    width: 420, height: 560, x: 20, y: 120,
+    width: 440, height: 820, x: 20, y: 120,
     transparent: true, frame: false, alwaysOnTop: true, focusable: false,
     skipTaskbar: true, hasShadow: false, resizable: false,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true },
