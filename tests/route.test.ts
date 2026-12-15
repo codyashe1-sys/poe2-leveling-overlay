@@ -32,3 +32,9 @@ test("step 2 says take the level 1 skill gem and run straight to Clearfell", () 
   expect(s.objective).toMatch(/Clearfell/);
   expect(s.description).toMatch(/don't talk to anyone/i);
 });
+test("step 6 (Grelwood) leads with Una and the Hooded One, witch hut is optional underneath", () => {
+  const s = loadRoute(act1).steps[5];
+  expect(s.zone).toBe("The Grelwood");
+  expect(s.objective).toMatch(/Una/); expect(s.objective).toMatch(/Hooded One/);
+  expect(s.description).toMatch(/^Optional: .*Witch Hut/);
+});

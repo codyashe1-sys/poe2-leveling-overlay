@@ -46,14 +46,13 @@
   {
    "id": "a1-05",
    "zone": "The Grelwood",
-   "objective": "Find the Witch Hut (Areagne) and the Brambleghast if you want the gems",
+   "objective": "Find Una and the Hooded One in The Grelwood",
    "quest": "Secrets in the Dark",
-   "description": "Start collecting Runed Girdles. Optional: Areagne in the Witch Hut gives a support gem.",
+   "description": "Optional: find the Witch Hut and kill Areagne for an Uncut Support Gem.",
    "checklistIds": [
     "gem-areagne",
     "gem-brambleghast"
-   ],
-   "verify": true
+   ]
   },
   {
    "id": "a1-06",
