@@ -68,3 +68,10 @@ test("step 14 (Hunting Grounds): town for rewards, back, on to Ogham; Crowbell a
   expect(lines[0]).toMatch(/^Optional: .*Crowbell/);
   expect(lines[1]).toMatch(/^Optional: .*Freythorn.*Spirit Gem.*Spirit/);
 });
+test("step 18 (Ogham Village) has an optional Renly's tools line for the Salvage Bench under the main text", () => {
+  const s = loadRoute(act1).steps[17];
+  expect(s.zone).toBe("Ogham Village");
+  const lines = s.description!.split("\n");
+  expect(lines.length).toBeGreaterThan(1);
+  expect(lines.at(-1)).toMatch(/^Optional: .*Renly's .*Tools.*Salvage Bench/);
+});

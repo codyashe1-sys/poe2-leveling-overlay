@@ -152,7 +152,7 @@
    "zone": "Ogham Village",
    "objective": "Kill The Executioner and free the prisoner",
    "quest": "The Trail of Corruption",
-   "description": "Free the prisoner, then speak to Leitis. Reward: Uncut Skill Gem (Lvl 5).",
+   "description": "Free the prisoner, then speak to Leitis. Reward: Uncut Skill Gem (Lvl 5).\nOptional: find Renly's Smithing Tools and return them to Renly to unlock the Salvage Bench.",
    "checklistIds": [
     "gem-trail"
    ]
