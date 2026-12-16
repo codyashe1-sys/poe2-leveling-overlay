@@ -71,6 +71,14 @@ export class Controller {
     this.commit();
   }
 
+  /** New character: back to step 1 with an empty checklist. */
+  reset(): void {
+    this.engine.setIndex(0);
+    this.checked = {};
+    this.lastAutoMove = undefined; this.suggestion = undefined;
+    this.commit();
+  }
+
   toggleItem(id: string): void {
     if (!this.deps.checklist.some(c => c.id === id)) return;
     this.checked[id] = !this.checked[id];

@@ -40,6 +40,8 @@ html,body{margin:0;background:transparent;font:13px "Segoe UI",sans-serif;color:
 
 button{background:#2b261e;color:#eee;border:1px solid #6a5a3a;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer}
 #nav{display:flex;gap:6px;margin-top:10px}
+#resetBtn{margin-left:auto}
+button.danger{border-color:#7a3a30;color:#e8b3a8}button.danger.armed{background:#7a2a20;color:#fff;border-color:#c0503f}
 #foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#6d665b}
 [hidden]{display:none!important}
 html,body{overflow:hidden}

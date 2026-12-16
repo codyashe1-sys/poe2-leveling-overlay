@@ -7,7 +7,7 @@ type OView = {
 };
 type OApi = {
   onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; minimized: boolean }) => void): void; setMinimized(on: boolean): void;
-  dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
+  reset(): void; dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
   toggleItem(id: string): void; acceptSuggestion(): void; undo(): void; next(): void; prev(): void; pickLog(): void;
 };
 
@@ -50,6 +50,7 @@ type OApi = {
     $("verifyNote").hidden = !v.current.verify;
 
     const up = $("upcoming"); up.replaceChildren();
+    $("upHead").hidden = v.upcoming.length === 0;
     v.upcoming.forEach((s, i) => {
       const r = el("div", "up");
       r.append(el("span", "upn", String(v.index + 2 + i)), el("span", "upzone", s.zone), el("span", "upobj", s.objective));
@@ -111,5 +112,14 @@ type OApi = {
   $("suggBtn").addEventListener("click", () => api.acceptSuggestion());
   $("next").addEventListener("click", () => api.next());
   $("prev").addEventListener("click", () => api.prev());
+  // Reset needs a second click within 3 s, so a stray click cannot wipe a run.
+  const resetBtn = $("resetBtn");
+  let armTimer: number | undefined;
+  const disarm = () => { resetBtn.classList.remove("armed"); resetBtn.textContent = "\u21BA Reset"; armTimer = undefined; };
+  resetBtn.addEventListener("click", () => {
+    if (armTimer !== undefined) { clearTimeout(armTimer); disarm(); api.reset(); return; }
+    resetBtn.classList.add("armed"); resetBtn.textContent = "Click again to reset";
+    armTimer = window.setTimeout(disarm, 3000);
+  });
   $("pick").addEventListener("click", () => api.pickLog());
 })();

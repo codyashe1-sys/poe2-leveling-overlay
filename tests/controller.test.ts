@@ -84,3 +84,16 @@ test("OCR match behind the current step is ignored", () => {
   const c = mkq(); c.next(); c.next(); c.applyQuestText("Alpha Quest");
   expect(c.getView().index).toBe(2);
 });
+
+test("reset goes back to step 1, clears every tick and pending chips, and saves", () => {
+  const { c, saved, views } = make({ index: 3, checked: { x: true } });
+  c.handleLine(line("E"));                    // auto move 3 -> 4 (chip showing)
+  c.reset();
+  const v = c.getView();
+  expect(v.index).toBe(0);
+  expect(v.checklist.every(i => !i.checked)).toBe(true);
+  expect(v.lastAutoMove).toBeUndefined();
+  expect(v.suggestion).toBeUndefined();
+  expect(saved.at(-1)).toEqual({ index: 0, checked: {} });
+  expect(views.at(-1)!.index).toBe(0);
+});

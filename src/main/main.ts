@@ -47,6 +47,7 @@ function createWindow(): void {
     pushStatus(); win.webContents.send("view", controller.getView());
     // Dev check: OVERLAY_CAPTURE=<file.png> saves a screenshot of the panel and quits.
     const out = process.env.OVERLAY_CAPTURE;
+    if (out && process.env.OVERLAY_CAPTURE_JS) setTimeout(() => win.webContents.executeJavaScript(process.env.OVERLAY_CAPTURE_JS!), 400);
     if (out && process.env.OVERLAY_CAPTURE_MIN) setTimeout(() => win.webContents.executeJavaScript("document.getElementById('minBtn').click()"), 400);
     if (out) setTimeout(async () => { console.log("[capture] window size", win.getSize().join("x")); fs.writeFileSync(out, (await win.webContents.capturePage()).toPNG()); app.quit(); }, 1200);
   });
@@ -75,6 +76,7 @@ app.whenReady().then(() => {
   ipcMain.on("set-minimized", (_e, on: boolean) => saveMinimized(app.getPath("userData"), on === true));
   ipcMain.on("toggle-item", (_e, id: string) => controller.toggleItem(String(id)));
   ipcMain.on("accept-suggestion", () => controller.acceptSuggestion());
+  ipcMain.on("reset", () => controller.reset());
   ipcMain.on("undo", () => controller.undoAutoMove());
   ipcMain.on("next", () => controller.next());
   ipcMain.on("prev", () => controller.prev());

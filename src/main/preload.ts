@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld("overlay", {
   onStatus: (cb: (s: { logFound: boolean; minimized: boolean }) => void) => ipcRenderer.on("status", (_e, s) => cb(s)),
   toggleItem: (id: string) => ipcRenderer.send("toggle-item", id),
   acceptSuggestion: () => ipcRenderer.send("accept-suggestion"),
+  reset: () => ipcRenderer.send("reset"),
   undo: () => ipcRenderer.send("undo"),
   next: () => ipcRenderer.send("next"),
   prev: () => ipcRenderer.send("prev"),
