@@ -6,7 +6,7 @@ type OView = {
   lastAutoMove?: { from: number; to: number }; suggestion?: { stepId: string; label: string };
 };
 type OApi = {
-  onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; minimized: boolean }) => void): void; setMinimized(on: boolean): void;
+  onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; minimized: boolean; version: string }) => void): void; setMinimized(on: boolean): void;
   reset(): void; dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
   toggleItem(id: string): void; acceptSuggestion(): void; undo(): void; next(): void; prev(): void; pickLog(): void;
 };
@@ -79,7 +79,7 @@ type OApi = {
     if (v.suggestion) $("suggText").textContent = `Quest log: ${v.suggestion.label}`;
   });
 
-  api.onStatus(s => { $("nolog").hidden = s.logFound; applyMin(s.minimized); });
+  api.onStatus(s => { $("nolog").hidden = s.logFound; applyMin(s.minimized); $("ver").textContent = `v${s.version}`; });
 
   // Minimize: collapse to the top bar + current objective. Saved in settings.json by the main process.
   function applyMin(on: boolean) {

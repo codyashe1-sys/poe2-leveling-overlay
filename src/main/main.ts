@@ -7,6 +7,7 @@ import { JsonStore, isSavedState, type SavedState } from "../core/store";
 import { loadRoute, loadChecklist } from "../core/route";
 import { findClientLog, saveLogPath, loadOcrRegion, loadWindowPos, saveWindowPos, loadMinimized, saveMinimized, loadOcrEnabled } from "./settings";
 import { captureQuestRegion, recognise, stopOcr } from "./ocr";
+import { autoUpdater } from "electron-updater";
 
 let win: BrowserWindow;
 let tailer: LogTailer | null = null;
@@ -16,7 +17,7 @@ let controller: Controller;
 const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", f), "utf8"));
 
 function pushStatus(): void {
-  win.webContents.send("status", { logFound: tailer !== null, minimized: loadMinimized(app.getPath("userData")) });
+  win.webContents.send("status", { logFound: tailer !== null, version: app.getVersion(), minimized: loadMinimized(app.getPath("userData")) });
 }
 function startTailer(): void {
   tailer?.stop(); tailer = null;
@@ -64,6 +65,12 @@ app.whenReady().then(() => {
   controller.onChange(v => win.webContents.send("view", v));
   createWindow();
   startTailer();
+
+  // Installed builds check GitHub Releases on launch; an update downloads in the background and installs on quit.
+  if (app.isPackaged) {
+    autoUpdater.on("error", e => console.error("[update]", e?.message ?? e));
+    autoUpdater.checkForUpdatesAndNotify().catch(e => console.error("[update]", e?.message ?? e));
+  }
 
   // Drag anywhere on the panel to move the window; position is saved when the drag ends.
   ipcMain.on("drag-move", (_e, dx: number, dy: number) => {

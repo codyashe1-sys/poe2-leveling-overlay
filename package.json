@@ -6,15 +6,45 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
     "dev": "npm run build && electron .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "release": "npm run build && electron-builder --win --publish always"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "tesseract.js": "^7.0.0"
+  },
+  "productName": "PoE2 Leveling Overlay",
+  "description": "In-game leveling route and permanent-reward checklist overlay for Path of Exile 2",
+  "author": "PoE2 Leveling Overlay",
+  "build": {
+    "appId": "com.poe2overlay.leveling",
+    "productName": "PoE2 Leveling Overlay",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "OWNER_TBD",
+      "repo": "poe2-leveling-overlay"
+    }
   }
 }

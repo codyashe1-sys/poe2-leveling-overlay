@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from "electron";
 contextBridge.exposeInMainWorld("overlay", {
   onView: (cb: (v: unknown) => void) => ipcRenderer.on("view", (_e, v) => cb(v)),
-  onStatus: (cb: (s: { logFound: boolean; minimized: boolean }) => void) => ipcRenderer.on("status", (_e, s) => cb(s)),
+  onStatus: (cb: (s: { logFound: boolean; minimized: boolean; version: string }) => void) => ipcRenderer.on("status", (_e, s) => cb(s)),
   toggleItem: (id: string) => ipcRenderer.send("toggle-item", id),
   acceptSuggestion: () => ipcRenderer.send("accept-suggestion"),
   reset: () => ipcRenderer.send("reset"),
