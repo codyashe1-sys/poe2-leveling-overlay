@@ -49,11 +49,21 @@ type OApi = {
     $("desc").textContent = v.current.description ?? "";
     $("verifyNote").hidden = !v.current.verify;
 
+    // Next step in full so you can plan ahead; the ones after it as a short list.
+    const [nxt, ...later] = v.upcoming;
+    $("nextWrap").hidden = !nxt;
+    if (nxt) {
+      $("nextNo").textContent = `(${v.index + 2}/${v.total})`;
+      $("nextZone").textContent = `\u{1F4CD} ${nxt.zone}`;
+      $("nextQuest").textContent = nxt.quest ? `\u{1F4DC} ${nxt.quest}` : "";
+      $("nextObj").textContent = nxt.objective;
+      $("nextDesc").textContent = nxt.description ?? "";
+    }
     const up = $("upcoming"); up.replaceChildren();
-    $("upHead").hidden = v.upcoming.length === 0;
-    v.upcoming.forEach((s, i) => {
+    $("upHead").hidden = later.length === 0;
+    later.forEach((s, i) => {
       const r = el("div", "up");
-      r.append(el("span", "upn", String(v.index + 2 + i)), el("span", "upzone", s.zone), el("span", "upobj", s.objective));
+      r.append(el("span", "upn", String(v.index + 3 + i)), el("span", "upzone", s.zone), el("span", "upobj", s.objective));
       up.append(r);
     });
 

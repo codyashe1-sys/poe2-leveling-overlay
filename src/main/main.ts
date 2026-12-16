@@ -53,6 +53,8 @@ function createWindow(): void {
   });
 }
 
+if (process.env.OVERLAY_CAPTURE && process.env.OVERLAY_USERDATA) app.setPath("userData", process.env.OVERLAY_USERDATA);
+
 // Only one overlay at a time: a second launch just quits (it would fight over hotkeys and stack windows).
 if (!process.env.OVERLAY_CAPTURE && !app.requestSingleInstanceLock()) app.quit();
 

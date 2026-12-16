@@ -50,3 +50,11 @@ button.icon{padding:0 7px;font-size:14px;line-height:18px;margin-left:2px}
 .min #full,.min #desc,.min #quest,.min #verifyNote{display:none}
 .min #card{padding:5px 8px}.min #obj{font-size:13px}.min #prog{margin:6px 0}
 #desc{white-space:pre-line}
+#nextCard{background:rgba(255,255,255,.025);border-left:3px solid #6a8fb0;border-radius:6px;padding:7px 10px;opacity:.85}
+#nextNo{text-transform:none;letter-spacing:0;color:#6d665b}
+#nextZone{color:#c9b98f;font-size:12px;font-weight:600}
+#nextQuest{color:#8fb6d9;font-size:11px;font-weight:600;margin-top:2px}
+#nextQuest:empty{display:none}
+#nextObj{font-size:13px;font-weight:700;color:#e6d3a3;line-height:1.25;margin-top:2px}
+#nextDesc{margin-top:4px;color:#b3ab9e;font-size:12px;line-height:1.35;white-space:pre-line}
+#nextDesc:empty{display:none}
