@@ -41,6 +41,20 @@ export class Controller {
   handleLine(line: string): void {
     const z = parseZoneLine(line);
     if (!z) return;
+    // Detour: the last auto-move jumped over steps (you entered a later zone early). Walking back into the zone of
+    // the step we jumped from, or of a skipped step, means the jump was a detour, so go back to that step.
+    const jump = this.lastAutoMove;
+    if (jump && jump.to - jump.from > 1) {
+      const steps = this.deps.route.steps;
+      for (let k = jump.from; k < jump.to; k++) {
+        if (steps[k].zone !== z.zone) continue;
+        const from = this.engine.index;
+        this.engine.setIndex(k);
+        this.lastAutoMove = { from, to: k }; this.suggestion = undefined;
+        this.commit();
+        return;
+      }
+    }
     const r = this.engine.onZone(z.zone);
     if (!r.moved) return;
     this.lastAutoMove = { from: r.from, to: r.to }; this.suggestion = undefined;

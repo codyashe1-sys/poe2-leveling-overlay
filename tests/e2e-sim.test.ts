@@ -42,3 +42,31 @@ test("Devourer then town portal then back through Clearfell lands on the Grelwoo
   c.handleLine(line("The Grelwood"));
   expect(c.getView().current.zone).toBe("The Grelwood");
 });
+
+test("entering the Grim Tangle early then leaving to the Grelwood goes back to finding Una, then the route continues", () => {
+  const c = mk();
+  for (const zn of ["The Riverbank", "Clearfell Encampment", "Clearfell", "The Grelwood"]) c.handleLine(line(zn));
+  expect(c.getView().current.id).toBe("a1-05");               // Find Una
+  c.handleLine(line("The Grim Tangle"));                      // found it early: jumps ahead
+  expect(c.getView().current.id).toBe("a1-08");
+  c.handleLine(line("The Grelwood"));                         // leave back to the Grelwood: detour, go back
+  expect(c.getView().current.id).toBe("a1-05");
+  expect(c.getView().lastAutoMove).toEqual({ from: 8, to: 5 });
+  for (const zn of ["The Red Vale", "The Grelwood", "The Grim Tangle"]) c.handleLine(line(zn));
+  expect(c.getView().current.id).toBe("a1-08");               // normal order afterwards
+});
+test("detour return also works through a town portal", () => {
+  const c = mk();
+  for (const zn of ["The Riverbank", "Clearfell Encampment", "Clearfell", "The Grelwood", "The Grim Tangle", "Clearfell Encampment", "The Grelwood"]) c.handleLine(line(zn));
+  expect(c.getView().current.id).toBe("a1-05");
+});
+test("a normal one-step move is never treated as a detour", () => {
+  const c = mk();
+  for (const zn of ["The Riverbank", "Clearfell Encampment", "Clearfell", "Mud Burrow", "Clearfell Encampment", "Clearfell"]) c.handleLine(line(zn));
+  expect(c.getView().current.id).toBe("a1-04b");             // back to Clearfell after the Devourer, not reverted
+});
+test("after a skip, entering a skipped zone in between lands on that step", () => {
+  const c = mk();
+  for (const zn of ["The Riverbank", "Clearfell Encampment", "Clearfell", "The Grelwood", "The Grim Tangle", "The Red Vale"]) c.handleLine(line(zn));
+  expect(c.getView().current.id).toBe("a1-06");
+});

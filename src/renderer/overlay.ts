@@ -74,7 +74,9 @@ type OApi = {
     );
 
     $("undo").hidden = !v.lastAutoMove;
-    if (v.lastAutoMove) $("undoText").textContent = `Auto-advanced to step ${v.lastAutoMove.to + 1}`;
+    if (v.lastAutoMove) $("undoText").textContent = v.lastAutoMove.to < v.lastAutoMove.from
+      ? `Back to step ${v.lastAutoMove.to + 1} (you came back early)`
+      : `Auto-advanced to step ${v.lastAutoMove.to + 1}`;
     $("sugg").hidden = !v.suggestion;
     if (v.suggestion) $("suggText").textContent = `Quest log: ${v.suggestion.label}`;
   });
