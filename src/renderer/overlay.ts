@@ -7,7 +7,7 @@ type OView = {
 };
 type OApi = {
   onView(cb: (v: OView) => void): void; onStatus(cb: (s: { logFound: boolean; minimized: boolean; version: string }) => void): void; setMinimized(on: boolean): void;
-  reset(): void; dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
+  reset(): void; quit(): void; dragMove(dx: number, dy: number): void; dragEnd(): void; panelSize(h: number): void;
   toggleItem(id: string): void; acceptSuggestion(): void; undo(): void; next(): void; prev(): void; pickLog(): void;
 };
 
@@ -89,6 +89,7 @@ type OApi = {
     $("minBtn").textContent = on ? "\u25A2" : "\u2013";
     $("minBtn").title = on ? "Expand" : "Minimize";
   }
+  $("closeBtn").addEventListener("click", () => api.quit());
   $("minBtn").addEventListener("click", () => { const on = !document.body.classList.contains("min"); applyMin(on); api.setMinimized(on); });
 
   // Keep the window exactly the size of the panel.

@@ -47,6 +47,7 @@ button.danger{border-color:#7a3a30;color:#e8b3a8}button.danger.armed{background:
 html,body{overflow:hidden}
 #panel{cursor:grab}.dragging #panel{cursor:grabbing;border-color:#c9a24a}
 button.icon{padding:0 7px;font-size:14px;line-height:18px;margin-left:2px}
+button.icon.close{font-size:12px}button.icon.close:hover{background:#7a2a20;border-color:#c0503f;color:#fff}
 .min #full,.min #desc,.min #quest,.min #verifyNote{display:none}
 .min #card{padding:5px 8px}.min #obj{font-size:13px}.min #prog{margin:6px 0}
 #desc{white-space:pre-line}

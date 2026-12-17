@@ -86,6 +86,7 @@ app.whenReady().then(() => {
   ipcMain.on("toggle-item", (_e, id: string) => controller.toggleItem(String(id)));
   ipcMain.on("accept-suggestion", () => controller.acceptSuggestion());
   ipcMain.on("reset", () => controller.reset());
+  ipcMain.on("quit", () => app.quit());
   ipcMain.on("undo", () => controller.undoAutoMove());
   ipcMain.on("next", () => controller.next());
   ipcMain.on("prev", () => controller.prev());

@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("overlay", {
   toggleItem: (id: string) => ipcRenderer.send("toggle-item", id),
   acceptSuggestion: () => ipcRenderer.send("accept-suggestion"),
   reset: () => ipcRenderer.send("reset"),
+  quit: () => ipcRenderer.send("quit"),
   undo: () => ipcRenderer.send("undo"),
   next: () => ipcRenderer.send("next"),
   prev: () => ipcRenderer.send("prev"),
